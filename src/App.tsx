@@ -1,6 +1,6 @@
 import "./App.css";
 import { useState } from "react";
-
+import { Header } from "./components/Header";
 interface InfoProps {
   distanciaTotal?: number | string;
   combustivelNecessário?: number | string;
@@ -8,17 +8,17 @@ interface InfoProps {
 }
 
 function App() {
-  let [distanciaInput, setDistanciaInput] = useState<number | "">(0);
-  let [consumoInput, setConsumoInput] = useState<number | "">(0);
-  let [precoLitro, setPrecoLitro] = useState<number | "">(1);
-  let [info, setInfo] = useState<InfoProps | null>();
+  const [distanciaInput, setDistanciaInput] = useState<number | "">(0);
+  const [consumoInput, setConsumoInput] = useState<number | "">(0);
+  const [precoLitro, setPrecoLitro] = useState<number | "">(1);
+  const [info, setInfo] = useState<InfoProps | null>();
 
   const distancia = Number(distanciaInput);
   const consumo = Number(consumoInput);
   const preco = Number(precoLitro);
 
-  let distanciaTotal: number = distancia * 2;
-  let combustivelNecessário: number = distanciaTotal / consumo;
+  const distanciaTotal: number = distancia * 2;
+  const combustivelNecessário: number = distanciaTotal / consumo;
 
   function calcularCusto(
     distancia: number,
@@ -27,7 +27,7 @@ function App() {
   ) {
     //(distancia t * 2 / consumo medio) * preco litro
     e.preventDefault();
-    let custoTotal = ((distancia * 2) / consumo) * preco;
+    const custoTotal = ((distancia * 2) / consumo) * preco;
     setInfo({
       combustivelNecessário: combustivelNecessário,
       custoTotal: custoTotal,
@@ -37,15 +37,7 @@ function App() {
   return (
     <div className="bg-[#fafaf5]">
       <main className=" flex mx-auto flex-col justify-center items-center max-w-4xl  min-h-screen">
-        <div className="flex flex-col text-center my-6 px-4">
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
-            Calculadora de Combustível
-          </h1>
-          <p className="font-light text-xl text-gray-600 mt-2 max-w-md mx-auto">
-            Calcule o custo da sua viagem de forma rápida.
-          </p>
-        </div>
-
+        <Header />
         <form
           onSubmit={(e) =>
             calcularCusto(Number(distanciaInput), Number(consumoInput), e)
