@@ -5,7 +5,7 @@ export function Header() {
         Calculadora de Combustível
       </h1>
       <p className="font-light text-xl text-gray-600 mt-2 max-w-md mx-auto">
-        Calcule o custo da sua viagem de forma rápida.
+        Calcule o custo da sua viagem de forma rápida
       </p>
     </header>
   );
